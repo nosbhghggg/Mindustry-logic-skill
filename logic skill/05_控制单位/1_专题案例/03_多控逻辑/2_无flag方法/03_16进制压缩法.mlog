@@ -1,0 +1,158 @@
+jump L25 always SF/// SF///
+stop
+print "────────────────────────────────────"
+print "完美小逻辑多控v0.5"
+print "By:SF///"
+print "本程序可以保证不与使用相同方式获取新单位的逻辑抢单位！"
+print "单位损失了会自动重新抓！"
+print "并且尽可能优化了（也许不是最优的）！"
+print "如果有bug或更好的思路,请通过发送邮件到"
+print saltedfishiii@yeah.net
+print "或qq聊天群组等方式联系作者并反馈！"
+print "/───────使用说明────────"
+print "本程序是一个轮子，实际的控制单位代码需要你自己写"
+print "uCount控制单位数量，最多13个。需要注意让uCount数值等于需求"
+print "的单位数量，否则会影响后续控制单位，"
+print "的单位数量，否则会影响后续控制单位，"
+print "你问你的代码要写哪里？看看下面这条jump跳转到哪里吧!"
+jump L128 always SF/// false
+print "/───────更新日志────────"
+print "/────v0.4─────"
+print "修复：搜索单位失败后LIST不清空导致同一单位多次重抓的错误"
+print "/────v0.5─────"
+print "修复：重抓单位时偶尔抢单位的BUG，如果这个问题再出现，请立即反馈！！"
+print "───────────────────────────────────"
+stop
+L25:
+    set uCount 0
+    jump L25 lessThanEq uCount SF///
+    jump L25 greaterThan uCount 13
+    op shl jMax uCount 1
+    ubind @flare
+    sensor uType @unit @type
+    set I uCount
+    set LIST 0
+L33:
+    op shl LIST LIST 4
+    op xor LIST LIST I
+    op sub I I 1
+    jump L33 greaterThan I 0
+L37:
+    ubind uType
+    sensor uCtrl @unit @controlled
+    jump L37 greaterThan uCtrl 0
+    ucontrol within 0 0 0 0 0
+    op add tCheck @time 6500
+    jump L48 always SF/// false
+L43:
+    jump L92 equal LIST false
+L44:
+    ubind uType
+    jump L91 greaterThan @time tCheck
+    sensor uCtrl @unit @controlled
+    jump L44 notEqual uCtrl false
+L48:
+    ucontrol within 0 0 0 0 0
+    set t @time
+L50:
+    jump L50 equal @time t
+    set t @time
+L52:
+    jump L52 equal @time t
+    sensor uCter @unit @controller
+    jump L44 notEqual uCter @this
+    op and j LIST 0xF
+    op shr LIST LIST 4
+    op shl j j 1
+    op add @counter @counter j
+pad59:
+    jump pad59 always 0 0
+pad60:
+    jump pad60 always 0 0
+    set u0 @unit
+    jump L43 always SF/// false
+    set u1 @unit
+    jump L43 always SF/// false
+    set u2 @unit
+    jump L43 always SF/// false
+    set u3 @unit
+    jump L43 always SF/// false
+    set u4 @unit
+    jump L43 always SF/// false
+    set u5 @unit
+    jump L43 always SF/// false
+    set u6 @unit
+    jump L43 always SF/// false
+    set u7 @unit
+    jump L43 always SF/// false
+    set u8 @unit
+    jump L43 always SF/// false
+    set u9 @unit
+    jump L43 always SF/// false
+    set u10 @unit
+    jump L43 always SF/// false
+    set u11 @unit
+    jump L43 always SF/// false
+    set u12 @unit
+    jump L43 always SF/// false
+pad87:
+    jump pad87 always 0 0
+    print "TODO_更好的重新寻找单位的逻辑"
+    set rbFail 1
+    set rbFail 0
+L91:
+    set LIST 0
+L92:
+    set j 0
+L93:
+    op add @counter @counter j
+    ubind u0
+    jump L119 always SF/// false
+    ubind u1
+    jump L119 always SF/// false
+    ubind u2
+    jump L119 always SF/// false
+    ubind u3
+    jump L119 always SF/// false
+    ubind u4
+    jump L119 always SF/// false
+    ubind u5
+    jump L119 always SF/// false
+    ubind u6
+    jump L119 always SF/// false
+    ubind u7
+    jump L119 always SF/// false
+    ubind u8
+    jump L119 always SF/// false
+    ubind u9
+    jump L119 always SF/// false
+    ubind u10
+    jump L119 always SF/// false
+    ubind u11
+    jump L119 always SF/// false
+    ubind u12
+L119:
+    jump L128 equal check false
+    sensor dead @unit @dead
+    jump L128 equal dead false
+    op shr I j 1
+    op add I I 1
+    op shl LIST LIST 4
+    op xor LIST LIST I
+    jump L131 always SF/// false
+    print "你的代码应该写在下面这行到__j=j+2__那一行之间"
+L128:
+    op add x @thisx j
+    ucontrol move x @thisy 0 0 0
+    ucontrol target @thisx 1000 1 0 0
+L131:
+    op add j j 2
+    jump L93 lessThan j jMax
+    set check 0
+    jump L92 lessThan @time tCheck
+    op add tCheck @time 6500
+    jump L44 notEqual LIST false
+    set check 1
+    jump L92 always SF/// false
+pad139:
+    jump pad139 always 0 0

@@ -1,0 +1,115 @@
+## 堡垒群控：近零修复记录、玩家跟随/协同射击、地面单位与建筑攻击。
+## 可选链接：第 0 个链接为修复建筑；没有链接时自动搜索友方修复建筑。
+jump ready equal initialized true
+set unitType @fortress
+packcolor repairMarker 1 0 0 1
+set retreatRatio 0.3
+set repairedRatio 0.9
+set repairApproach 4
+set buildingApproach 33
+set playerFollowRadius 2
+set initialized true
+
+ready:
+    ubind unitType
+    jump endCycle strictEqual @unit null
+    sensor controlMode @unit @controlled
+    jump endCycle greaterThan controlMode @ctrlProcessor
+    sensor unitHealth @unit @health
+    sensor unitMaxHealth @unit @maxHealth
+    sensor unitRange @unit @range
+    sensor flagValue @unit @flag
+    jump endCycle notEqual flagValue 0
+    jump notRepairing strictEqual flagValue 0
+    jump endCycle greaterThan flagValue 1
+    jump repairing strictEqual flagValue repairMarker
+
+notRepairing:
+    op mul retreatHealth unitMaxHealth retreatRatio
+    jump combat greaterThan unitHealth retreatHealth
+    ucontrol flag repairMarker 0 0 0 0
+
+repairing:
+    op mul repairedHealth unitMaxHealth repairedRatio
+    jump repairMove lessThan unitHealth repairedHealth
+    ucontrol flag 0 0 0 0 0
+    jump combat always 0 0
+
+repairMove:
+    getlink repairBuilding 0
+    jump useLinkedRepair notEqual repairBuilding null
+    ulocate building repair false @copper repairX repairY repairFound repairBuilding
+    jump repairFallback equal repairFound 0
+
+useLinkedRepair:
+    sensor repairX repairBuilding @x
+    sensor repairY repairBuilding @y
+    ucontrol approach repairX repairY repairApproach 0 0
+    ucontrol targetp @this 0 0 0 0
+    end
+
+repairFallback:
+    ucontrol pathfind @thisx @thisy repairApproach 0 0
+    ucontrol targetp @this 0 0 0 0
+    end
+
+combat:
+    uradar player ally ground distance 0 1 playerUnit
+    jump findEnemyUnit strictEqual playerUnit null
+    sensor playerX playerUnit @x
+    sensor playerY playerUnit @y
+    sensor playerShooting playerUnit @shooting
+    jump followPlayer equal playerShooting 0
+    sensor targetX playerUnit @shootX
+    sensor targetY playerUnit @shootY
+    ucontrol approach playerX playerY playerFollowRadius 0 0
+    ucontrol target targetX targetY 1 0 0
+    end
+
+followPlayer:
+    ucontrol approach playerX playerY playerFollowRadius 0 0
+    ucontrol targetp @this 0 0 0 0
+    end
+
+findEnemyUnit:
+    uradar enemy ground any distance 0 1 enemyUnit
+    jump findEnemyBuilding strictEqual enemyUnit null
+    sensor targetX enemyUnit @x
+    sensor targetY enemyUnit @y
+    ucontrol within targetX targetY unitRange targetWithin 0
+    jump attackEnemyUnit equal targetWithin 1
+    ucontrol approach targetX targetY unitRange 0 0
+    ucontrol targetp enemyUnit 0 0 0 0
+    end
+
+attackEnemyUnit:
+    ucontrol approach targetX targetY unitRange 0 0
+    ucontrol targetp enemyUnit 1 0 0 0
+    end
+
+findEnemyBuilding:
+    ulocate building turret true @copper targetX targetY targetFound targetBuilding
+    jump enemyBuildingFound equal targetFound 1
+    ulocate building storage true @copper targetX targetY targetFound targetBuilding
+    jump enemyBuildingFound equal targetFound 1
+    ulocate building generator true @copper targetX targetY targetFound targetBuilding
+    jump enemyBuildingFound equal targetFound 1
+    ulocate building core true @copper targetX targetY targetFound targetBuilding
+    jump enemyBuildingFound equal targetFound 1
+    ucontrol targetp @this 0 0 0 0
+    ucontrol autoPathfind 0 0 0 0 0
+    end
+
+enemyBuildingFound:
+    ucontrol within targetX targetY unitRange targetWithin 0
+    jump attackEnemyBuilding equal targetWithin 1
+    ucontrol approach targetX targetY buildingApproach 0 0
+    ucontrol target targetX targetY 0 0 0
+    end
+
+attackEnemyBuilding:
+    ucontrol approach targetX targetY buildingApproach 0 0
+    ucontrol target targetX targetY 1 0 0
+
+endCycle:
+    end

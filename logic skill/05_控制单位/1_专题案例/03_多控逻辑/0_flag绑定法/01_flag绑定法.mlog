@@ -1,0 +1,34 @@
+jump L13 lessThan @second second
+set unitCN 2
+L2:
+    ubind @poly
+    set firstUnit @unit
+    set unitN 0
+L5:
+    sensor dead firstUnit @dead
+    jump L2 equal dead 1
+    sensor flag @unit @flag
+    jump L10 notEqual flag 114514
+    op add unitN unitN 1
+L10:
+    ubind @poly
+    jump L5 notEqual @unit firstUnit
+    op add second @second 5
+L13:
+    ubind @poly
+    sensor flag @unit @flag
+    jump L20 notEqual flag 0
+    jump L19 greaterThanEq unitN unitCN
+    op add unitN unitN 1
+    ucontrol flag 114514 0 0 0 0
+L19:
+    end
+L20:
+    jump L24 notEqual flag 114514
+    jump L25 lessThanEq unitN unitCN
+    op sub unitN unitN 1
+    ucontrol flag 0 0 0 0 0
+L24:
+    end
+L25:
+    ucontrol move @thisx @thisy 0 0 0

@@ -11,16 +11,14 @@ Thumbs.db
 .vscode/
 .idea/
 
-# 不需要上传的目录和文件
-learn-mindustry-logic-main/
-Yrueii.github.io-main/
-attachments/
-*.html
-
-# output 目录本地忽略，但允许 workflow 提交整合文档
-output/*
-!output/Logic教学文档整合.md
-
 # Python
 __pycache__/
 *.pyc
+
+# else
+HANDOFF.md
+垃圾桶/
+_o_qunkong.md
+todolist.md
+.backup/
+.workbuddy-ai/

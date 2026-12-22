@@ -1,0 +1,1437 @@
+{
+  "version": "160.5",
+  "source": "core/src/mindustry/logic/LStatements.java",
+  "instructions": {
+    "bullet": {
+      "class": "SpawnBulletStatement",
+      "tokens": [
+        {
+          "name": "result",
+          "kind": "value"
+        },
+        {
+          "name": "from",
+          "kind": "value"
+        },
+        {
+          "name": "index",
+          "kind": "value"
+        },
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        },
+        {
+          "name": "rotation",
+          "kind": "value"
+        },
+        {
+          "name": "team",
+          "kind": "value"
+        },
+        {
+          "name": "owner",
+          "kind": "value"
+        },
+        {
+          "name": "damage",
+          "kind": "value"
+        },
+        {
+          "name": "velocityScl",
+          "kind": "value"
+        },
+        {
+          "name": "lifeScl",
+          "kind": "value"
+        },
+        {
+          "name": "aimX",
+          "kind": "value"
+        },
+        {
+          "name": "aimY",
+          "kind": "value"
+        }
+      ]
+    },
+    "clientdata": {
+      "class": "ClientDataStatement",
+      "tokens": [
+        {
+          "name": "channel",
+          "kind": "value"
+        },
+        {
+          "name": "value",
+          "kind": "value"
+        },
+        {
+          "name": "reliable",
+          "kind": "value"
+        }
+      ]
+    },
+    "control": {
+      "class": "ControlStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "enum",
+          "enum": "LAccess"
+        },
+        {
+          "name": "target",
+          "kind": "value"
+        },
+        {
+          "name": "p1",
+          "kind": "value"
+        },
+        {
+          "name": "p2",
+          "kind": "value"
+        },
+        {
+          "name": "p3",
+          "kind": "value"
+        },
+        {
+          "name": "p4",
+          "kind": "value"
+        }
+      ]
+    },
+    "cutscene": {
+      "class": "CutsceneStatement",
+      "tokens": [
+        {
+          "name": "action",
+          "kind": "enum",
+          "enum": "CutsceneAction"
+        },
+        {
+          "name": "p1",
+          "kind": "value"
+        },
+        {
+          "name": "p2",
+          "kind": "value"
+        },
+        {
+          "name": "p3",
+          "kind": "value"
+        },
+        {
+          "name": "p4",
+          "kind": "value"
+        }
+      ]
+    },
+    "draw": {
+      "class": "DrawStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "enum",
+          "enum": "GraphicsType"
+        },
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        },
+        {
+          "name": "p1",
+          "kind": "value"
+        },
+        {
+          "name": "p2",
+          "kind": "value"
+        },
+        {
+          "name": "p3",
+          "kind": "value"
+        },
+        {
+          "name": "p4",
+          "kind": "value"
+        }
+      ]
+    },
+    "drawflush": {
+      "class": "DrawFlushStatement",
+      "tokens": [
+        {
+          "name": "target",
+          "kind": "value"
+        }
+      ]
+    },
+    "effect": {
+      "class": "EffectStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "value"
+        },
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        },
+        {
+          "name": "sizerot",
+          "kind": "value"
+        },
+        {
+          "name": "color",
+          "kind": "value"
+        },
+        {
+          "name": "data",
+          "kind": "value"
+        }
+      ]
+    },
+    "end": {
+      "class": "EndStatement",
+      "tokens": []
+    },
+    "explosion": {
+      "class": "ExplosionStatement",
+      "tokens": [
+        {
+          "name": "team",
+          "kind": "value"
+        },
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        },
+        {
+          "name": "radius",
+          "kind": "value"
+        },
+        {
+          "name": "damage",
+          "kind": "value"
+        },
+        {
+          "name": "air",
+          "kind": "value"
+        },
+        {
+          "name": "ground",
+          "kind": "value"
+        },
+        {
+          "name": "pierce",
+          "kind": "value"
+        },
+        {
+          "name": "effect",
+          "kind": "value"
+        }
+      ]
+    },
+    "fetch": {
+      "class": "FetchStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "enum",
+          "enum": "FetchType"
+        },
+        {
+          "name": "result",
+          "kind": "value"
+        },
+        {
+          "name": "team",
+          "kind": "value"
+        },
+        {
+          "name": "index",
+          "kind": "value"
+        },
+        {
+          "name": "extra",
+          "kind": "value"
+        }
+      ]
+    },
+    "format": {
+      "class": "FormatStatement",
+      "tokens": [
+        {
+          "name": "value",
+          "kind": "value"
+        }
+      ]
+    },
+    "getblock": {
+      "class": "GetBlockStatement",
+      "tokens": [
+        {
+          "name": "layer",
+          "kind": "enum",
+          "enum": "TileLayer"
+        },
+        {
+          "name": "result",
+          "kind": "value"
+        },
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        }
+      ]
+    },
+    "getflag": {
+      "class": "GetFlagStatement",
+      "tokens": [
+        {
+          "name": "result",
+          "kind": "value"
+        },
+        {
+          "name": "flag",
+          "kind": "value"
+        }
+      ]
+    },
+    "getlink": {
+      "class": "GetLinkStatement",
+      "tokens": [
+        {
+          "name": "output",
+          "kind": "value"
+        },
+        {
+          "name": "address",
+          "kind": "value"
+        }
+      ]
+    },
+    "jump": {
+      "class": "JumpStatement",
+      "tokens": [
+        {
+          "name": "dest",
+          "kind": "label"
+        },
+        {
+          "name": "op",
+          "kind": "enum",
+          "enum": "ConditionOp"
+        },
+        {
+          "name": "value",
+          "kind": "value"
+        },
+        {
+          "name": "compare",
+          "kind": "value"
+        }
+      ]
+    },
+    "localeprint": {
+      "class": "LocalePrintStatement",
+      "tokens": [
+        {
+          "name": "value",
+          "kind": "value"
+        }
+      ]
+    },
+    "lookup": {
+      "class": "LookupStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "enum",
+          "enum": "LookupContentType"
+        },
+        {
+          "name": "result",
+          "kind": "value"
+        },
+        {
+          "name": "id",
+          "kind": "value"
+        }
+      ]
+    },
+    "makemarker": {
+      "class": "MakeMarkerStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "value"
+        },
+        {
+          "name": "id",
+          "kind": "value"
+        },
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        },
+        {
+          "name": "replace",
+          "kind": "value"
+        }
+      ]
+    },
+    "message": {
+      "class": "FlushMessageStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "enum",
+          "enum": "MessageType"
+        },
+        {
+          "name": "duration",
+          "kind": "value"
+        },
+        {
+          "name": "outSuccess",
+          "kind": "value"
+        }
+      ]
+    },
+    "noop": {
+      "class": "InvalidStatement",
+      "tokens": []
+    },
+    "op": {
+      "class": "OperationStatement",
+      "tokens": [
+        {
+          "name": "op",
+          "kind": "enum",
+          "enum": "LogicOp"
+        },
+        {
+          "name": "dest",
+          "kind": "value"
+        },
+        {
+          "name": "a",
+          "kind": "value"
+        },
+        {
+          "name": "b",
+          "kind": "value"
+        }
+      ]
+    },
+    "packcolor": {
+      "class": "PackColorStatement",
+      "tokens": [
+        {
+          "name": "result",
+          "kind": "value"
+        },
+        {
+          "name": "r",
+          "kind": "value"
+        },
+        {
+          "name": "g",
+          "kind": "value"
+        },
+        {
+          "name": "b",
+          "kind": "value"
+        },
+        {
+          "name": "a",
+          "kind": "value"
+        }
+      ]
+    },
+    "playmusic": {
+      "class": "PlayMusicStatement",
+      "tokens": [
+        {
+          "name": "name",
+          "kind": "value"
+        },
+        {
+          "name": "interrupt",
+          "kind": "value"
+        }
+      ]
+    },
+    "playsound": {
+      "class": "PlaySoundStatement",
+      "tokens": [
+        {
+          "name": "positional",
+          "kind": "bool"
+        },
+        {
+          "name": "id",
+          "kind": "value"
+        },
+        {
+          "name": "volume",
+          "kind": "value"
+        },
+        {
+          "name": "pitch",
+          "kind": "value"
+        },
+        {
+          "name": "pan",
+          "kind": "value"
+        },
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        },
+        {
+          "name": "limit",
+          "kind": "value"
+        }
+      ]
+    },
+    "print": {
+      "class": "PrintStatement",
+      "tokens": [
+        {
+          "name": "value",
+          "kind": "value"
+        }
+      ]
+    },
+    "printchar": {
+      "class": "PrintCharStatement",
+      "tokens": [
+        {
+          "name": "value",
+          "kind": "value"
+        }
+      ]
+    },
+    "printflush": {
+      "class": "PrintFlushStatement",
+      "tokens": [
+        {
+          "name": "target",
+          "kind": "value"
+        }
+      ]
+    },
+    "query": {
+      "class": "QueryStatement",
+      "tokens": [
+        {
+          "name": "shape",
+          "kind": "enum",
+          "enum": "QueryShape"
+        },
+        {
+          "name": "type",
+          "kind": "enum",
+          "enum": "QueryType"
+        },
+        {
+          "name": "team",
+          "kind": "value"
+        },
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        },
+        {
+          "name": "w",
+          "kind": "value"
+        },
+        {
+          "name": "h",
+          "kind": "value"
+        }
+      ]
+    },
+    "radar": {
+      "class": "RadarStatement",
+      "tokens": [
+        {
+          "name": "target1",
+          "kind": "enum",
+          "enum": "RadarTarget"
+        },
+        {
+          "name": "target2",
+          "kind": "enum",
+          "enum": "RadarTarget"
+        },
+        {
+          "name": "target3",
+          "kind": "enum",
+          "enum": "RadarTarget"
+        },
+        {
+          "name": "sort",
+          "kind": "enum",
+          "enum": "RadarSort"
+        },
+        {
+          "name": "radar",
+          "kind": "value"
+        },
+        {
+          "name": "sortOrder",
+          "kind": "value"
+        },
+        {
+          "name": "output",
+          "kind": "value"
+        }
+      ]
+    },
+    "read": {
+      "class": "ReadStatement",
+      "tokens": [
+        {
+          "name": "output",
+          "kind": "value"
+        },
+        {
+          "name": "target",
+          "kind": "value"
+        },
+        {
+          "name": "address",
+          "kind": "value"
+        }
+      ]
+    },
+    "select": {
+      "class": "SelectStatement",
+      "tokens": [
+        {
+          "name": "result",
+          "kind": "value"
+        },
+        {
+          "name": "op",
+          "kind": "enum",
+          "enum": "ConditionOp"
+        },
+        {
+          "name": "comp0",
+          "kind": "value"
+        },
+        {
+          "name": "comp1",
+          "kind": "value"
+        },
+        {
+          "name": "a",
+          "kind": "value"
+        },
+        {
+          "name": "b",
+          "kind": "value"
+        }
+      ]
+    },
+    "sensor": {
+      "class": "SensorStatement",
+      "tokens": [
+        {
+          "name": "to",
+          "kind": "value"
+        },
+        {
+          "name": "from",
+          "kind": "value"
+        },
+        {
+          "name": "type",
+          "kind": "value"
+        }
+      ]
+    },
+    "set": {
+      "class": "SetStatement",
+      "tokens": [
+        {
+          "name": "to",
+          "kind": "value"
+        },
+        {
+          "name": "from",
+          "kind": "value"
+        }
+      ]
+    },
+    "setblock": {
+      "class": "SetBlockStatement",
+      "tokens": [
+        {
+          "name": "layer",
+          "kind": "enum",
+          "enum": "TileLayer"
+        },
+        {
+          "name": "block",
+          "kind": "value"
+        },
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        },
+        {
+          "name": "team",
+          "kind": "value"
+        },
+        {
+          "name": "rotation",
+          "kind": "value"
+        }
+      ]
+    },
+    "setflag": {
+      "class": "SetFlagStatement",
+      "tokens": [
+        {
+          "name": "flag",
+          "kind": "value"
+        },
+        {
+          "name": "value",
+          "kind": "value"
+        }
+      ]
+    },
+    "setmarker": {
+      "class": "SetMarkerStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "enum",
+          "enum": "LMarkerControl"
+        },
+        {
+          "name": "id",
+          "kind": "value"
+        },
+        {
+          "name": "p1",
+          "kind": "value"
+        },
+        {
+          "name": "p2",
+          "kind": "value"
+        },
+        {
+          "name": "p3",
+          "kind": "value"
+        }
+      ]
+    },
+    "setprop": {
+      "class": "SetPropStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "value"
+        },
+        {
+          "name": "of",
+          "kind": "value"
+        },
+        {
+          "name": "value",
+          "kind": "value"
+        }
+      ]
+    },
+    "setrate": {
+      "class": "SetRateStatement",
+      "tokens": [
+        {
+          "name": "amount",
+          "kind": "value"
+        }
+      ]
+    },
+    "setrule": {
+      "class": "SetRuleStatement",
+      "tokens": [
+        {
+          "name": "rule",
+          "kind": "enum",
+          "enum": "LogicRule"
+        },
+        {
+          "name": "value",
+          "kind": "value"
+        },
+        {
+          "name": "p1",
+          "kind": "value"
+        },
+        {
+          "name": "p2",
+          "kind": "value"
+        },
+        {
+          "name": "p3",
+          "kind": "value"
+        },
+        {
+          "name": "p4",
+          "kind": "value"
+        }
+      ]
+    },
+    "spawn": {
+      "class": "SpawnUnitStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "value"
+        },
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        },
+        {
+          "name": "rotation",
+          "kind": "value"
+        },
+        {
+          "name": "team",
+          "kind": "value"
+        },
+        {
+          "name": "result",
+          "kind": "value"
+        },
+        {
+          "name": "effect",
+          "kind": "value"
+        }
+      ]
+    },
+    "spawnwave": {
+      "class": "SpawnWaveStatement",
+      "tokens": [
+        {
+          "name": "x",
+          "kind": "value"
+        },
+        {
+          "name": "y",
+          "kind": "value"
+        },
+        {
+          "name": "natural",
+          "kind": "value"
+        }
+      ]
+    },
+    "status": {
+      "class": "ApplyStatusStatement",
+      "tokens": [
+        {
+          "name": "clear",
+          "kind": "bool"
+        },
+        {
+          "name": "effect",
+          "kind": "value"
+        },
+        {
+          "name": "unit",
+          "kind": "value"
+        },
+        {
+          "name": "duration",
+          "kind": "value"
+        }
+      ]
+    },
+    "stop": {
+      "class": "StopStatement",
+      "tokens": []
+    },
+    "sync": {
+      "class": "SyncStatement",
+      "tokens": [
+        {
+          "name": "variable",
+          "kind": "value"
+        }
+      ]
+    },
+    "ubind": {
+      "class": "UnitBindStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "value"
+        }
+      ]
+    },
+    "ucontrol": {
+      "class": "UnitControlStatement",
+      "tokens": [
+        {
+          "name": "type",
+          "kind": "enum",
+          "enum": "LUnitControl"
+        },
+        {
+          "name": "p1",
+          "kind": "value"
+        },
+        {
+          "name": "p2",
+          "kind": "value"
+        },
+        {
+          "name": "p3",
+          "kind": "value"
+        },
+        {
+          "name": "p4",
+          "kind": "value"
+        },
+        {
+          "name": "p5",
+          "kind": "value"
+        }
+      ]
+    },
+    "ulocate": {
+      "class": "UnitLocateStatement",
+      "tokens": [
+        {
+          "name": "locate",
+          "kind": "enum",
+          "enum": "LLocate"
+        },
+        {
+          "name": "flag",
+          "kind": "enum",
+          "enum": "BlockFlag"
+        },
+        {
+          "name": "enemy",
+          "kind": "value"
+        },
+        {
+          "name": "ore",
+          "kind": "value"
+        },
+        {
+          "name": "outX",
+          "kind": "value"
+        },
+        {
+          "name": "outY",
+          "kind": "value"
+        },
+        {
+          "name": "outFound",
+          "kind": "value"
+        },
+        {
+          "name": "outBuild",
+          "kind": "value"
+        }
+      ]
+    },
+    "unpackcolor": {
+      "class": "UnpackColorStatement",
+      "tokens": [
+        {
+          "name": "r",
+          "kind": "value"
+        },
+        {
+          "name": "g",
+          "kind": "value"
+        },
+        {
+          "name": "b",
+          "kind": "value"
+        },
+        {
+          "name": "a",
+          "kind": "value"
+        },
+        {
+          "name": "value",
+          "kind": "value"
+        }
+      ]
+    },
+    "uradar": {
+      "class": "UnitRadarStatement",
+      "tokens": [
+        {
+          "name": "target1",
+          "kind": "enum",
+          "enum": "RadarTarget"
+        },
+        {
+          "name": "target2",
+          "kind": "enum",
+          "enum": "RadarTarget"
+        },
+        {
+          "name": "target3",
+          "kind": "enum",
+          "enum": "RadarTarget"
+        },
+        {
+          "name": "sort",
+          "kind": "enum",
+          "enum": "RadarSort"
+        },
+        {
+          "name": "radar",
+          "kind": "value"
+        },
+        {
+          "name": "sortOrder",
+          "kind": "value"
+        },
+        {
+          "name": "output",
+          "kind": "value"
+        }
+      ]
+    },
+    "wait": {
+      "class": "WaitStatement",
+      "tokens": [
+        {
+          "name": "value",
+          "kind": "value"
+        }
+      ]
+    },
+    "weathersense": {
+      "class": "WeatherSenseStatement",
+      "tokens": [
+        {
+          "name": "to",
+          "kind": "value"
+        },
+        {
+          "name": "weather",
+          "kind": "value"
+        }
+      ]
+    },
+    "weatherset": {
+      "class": "WeatherSetStatement",
+      "tokens": [
+        {
+          "name": "weather",
+          "kind": "value"
+        },
+        {
+          "name": "state",
+          "kind": "value"
+        }
+      ]
+    },
+    "write": {
+      "class": "WriteStatement",
+      "tokens": [
+        {
+          "name": "input",
+          "kind": "value"
+        },
+        {
+          "name": "target",
+          "kind": "value"
+        },
+        {
+          "name": "address",
+          "kind": "value"
+        }
+      ]
+    }
+  },
+  "enums": {
+    "BlockFlag": [
+      "core",
+      "storage",
+      "generator",
+      "turret",
+      "factory",
+      "repair",
+      "battery",
+      "reactor",
+      "extinguisher",
+      "drill",
+      "shield",
+      "launchPad",
+      "unitCargoUnloadPoint",
+      "unitAssembler",
+      "hasFogRadius",
+      "steamVent",
+      "blockRepair",
+      "synced"
+    ],
+    "ConditionOp": [
+      "equal",
+      "notEqual",
+      "lessThan",
+      "lessThanEq",
+      "greaterThan",
+      "greaterThanEq",
+      "strictEqual",
+      "always"
+    ],
+    "CutsceneAction": [
+      "active",
+      "pan",
+      "zoom",
+      "stop",
+      "shake",
+      "getHud",
+      "setHud"
+    ],
+    "FetchType": [
+      "unit",
+      "unitCount",
+      "player",
+      "playerCount",
+      "core",
+      "coreCount",
+      "build",
+      "buildCount"
+    ],
+    "GraphicsType": [
+      "clear",
+      "color",
+      "col",
+      "stroke",
+      "line",
+      "rect",
+      "lineRect",
+      "poly",
+      "linePoly",
+      "triangle",
+      "image",
+      "print",
+      "translate",
+      "scale",
+      "rotate",
+      "reset"
+    ],
+    "LAccess": [
+      "totalItems",
+      "firstItem",
+      "totalLiquids",
+      "totalPower",
+      "itemCapacity",
+      "liquidCapacity",
+      "powerCapacity",
+      "powerNetStored",
+      "powerNetCapacity",
+      "powerNetIn",
+      "powerNetOut",
+      "ammo",
+      "ammoCapacity",
+      "currentAmmoType",
+      "memoryCapacity",
+      "health",
+      "maxHealth",
+      "heat",
+      "shield",
+      "armor",
+      "efficiency",
+      "progress",
+      "timescale",
+      "rotation",
+      "x",
+      "y",
+      "velocityX",
+      "velocityY",
+      "shootX",
+      "shootY",
+      "cameraX",
+      "cameraY",
+      "cameraWidth",
+      "cameraHeight",
+      "displayWidth",
+      "displayHeight",
+      "bufferSize",
+      "operations",
+      "size",
+      "solid",
+      "dead",
+      "range",
+      "shooting",
+      "boosting",
+      "mineX",
+      "mineY",
+      "mining",
+      "buildX",
+      "buildY",
+      "pingX",
+      "pingY",
+      "pingText",
+      "building",
+      "breaking",
+      "speed",
+      "team",
+      "type",
+      "flag",
+      "flying",
+      "controlled",
+      "controller",
+      "name",
+      "payloadCount",
+      "payloadType",
+      "totalPayload",
+      "payloadCapacity",
+      "maxUnits",
+      "id",
+      "selectedBlock",
+      "selectedRotation",
+      "bulletLifetime",
+      "bulletTime",
+      "enabled",
+      "shoot",
+      "shootp",
+      "config",
+      "color"
+    ],
+    "LLocate": [
+      "ore",
+      "building",
+      "spawn",
+      "damaged"
+    ],
+    "LMarkerControl": [
+      "remove",
+      "world",
+      "minimap",
+      "light",
+      "autoscale",
+      "pos",
+      "endPos",
+      "drawLayer",
+      "color",
+      "radius",
+      "stroke",
+      "outline",
+      "rotation",
+      "shape",
+      "arc",
+      "flushText",
+      "fontSize",
+      "textHeight",
+      "textAlign",
+      "lineAlign",
+      "labelFlags",
+      "texture",
+      "textureSize",
+      "posi",
+      "uvi",
+      "colori"
+    ],
+    "LUnitControl": [
+      "idle",
+      "stop",
+      "move",
+      "approach",
+      "pathfind",
+      "autoPathfind",
+      "boost",
+      "target",
+      "targetp",
+      "itemDrop",
+      "itemTake",
+      "payDrop",
+      "payTake",
+      "payEnter",
+      "mine",
+      "flag",
+      "build",
+      "deconstruct",
+      "getBlock",
+      "within",
+      "unbind"
+    ],
+    "LogicOp": [
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "idiv",
+      "mod",
+      "emod",
+      "pow",
+      "equal",
+      "notEqual",
+      "land",
+      "lessThan",
+      "lessThanEq",
+      "greaterThan",
+      "greaterThanEq",
+      "strictEqual",
+      "shl",
+      "shr",
+      "ushr",
+      "or",
+      "and",
+      "xor",
+      "not",
+      "max",
+      "min",
+      "angle",
+      "angleDiff",
+      "len",
+      "noise",
+      "abs",
+      "sign",
+      "log",
+      "logn",
+      "log10",
+      "floor",
+      "ceil",
+      "round",
+      "sqrt",
+      "rand",
+      "sin",
+      "cos",
+      "tan",
+      "asin",
+      "acos",
+      "atan"
+    ],
+    "LogicRule": [
+      "currentWaveTime",
+      "waveTimer",
+      "waves",
+      "wave",
+      "waveSpacing",
+      "waveSending",
+      "attackMode",
+      "enemyCoreBuildRadius",
+      "dropZoneRadius",
+      "unitCap",
+      "mapArea",
+      "lighting",
+      "canGameOver",
+      "ambientLight",
+      "unitLight",
+      "solarMultiplier",
+      "dragMultiplier",
+      "ban",
+      "unban",
+      "pauseDisabled",
+      "musicVolume",
+      "buildSpeed",
+      "unitHealth",
+      "unitBuildSpeed",
+      "unitMineSpeed",
+      "unitCost",
+      "unitDamage",
+      "blockHealth",
+      "blockDamage",
+      "rtsMinWeight",
+      "rtsMinSquad"
+    ],
+    "LookupContentType": [
+      "block",
+      "unit",
+      "item",
+      "liquid",
+      "team"
+    ],
+    "MessageType": [
+      "notify",
+      "announce",
+      "toast",
+      "mission"
+    ],
+    "QueryShape": [
+      "circle",
+      "rect"
+    ],
+    "QueryType": [
+      "unit",
+      "building",
+      "bullet"
+    ],
+    "RadarSort": [
+      "distance",
+      "health",
+      "shield",
+      "armor",
+      "maxHealth"
+    ],
+    "RadarTarget": [
+      "any",
+      "enemy",
+      "ally",
+      "player",
+      "attacker",
+      "flying",
+      "boss",
+      "ground"
+    ],
+    "TileLayer": [
+      "floor",
+      "ore",
+      "block",
+      "building"
+    ]
+  },
+  "unsupported": []
+}

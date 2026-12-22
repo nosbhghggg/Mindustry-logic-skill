@@ -1,0 +1,37 @@
+jump L10 equal initial true
+op floor thisFlag @thisx 0
+op mul thisFlag thisFlag 1000
+op add thisFlag thisFlag @thisy
+op floor thisFlag thisFlag @thisy
+print "▽设置需要绑定的单位"
+L6:
+    ubind @horizon
+    sensor unType @unit @type
+    jump L6 equal unType 0
+    set initial true
+L10:
+    op add itemid itemid 1
+    op mod itemid itemid 5
+    lookup item item itemid
+    sensor itemName item @name
+    read unit @this itemName
+    sensor dead unit @dead
+    jump L22 equal dead 1
+    sensor flag unit @flag
+    jump L22 notEqual thisFlag flag
+    ubind unit
+    ucontrol move @thisx @thisy 0 0 0
+    end
+L22:
+    ubind unType
+    sensor controlled @unit @controlled
+    jump L30 greaterThan controlled 1
+    jump L28 equal controlled 0
+    sensor flag @unit @flag
+    jump L30 notEqual flag 0
+L28:
+    ucontrol flag thisFlag 0 0 0 0
+    write @unit @this itemName
+L30:
+    end
+    draw triangle copper lead metaglass graphite sand 0
