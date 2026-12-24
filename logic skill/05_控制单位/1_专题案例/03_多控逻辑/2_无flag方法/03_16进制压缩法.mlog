@@ -24,9 +24,9 @@ print "修复：重抓单位时偶尔抢单位的BUG，如果这个问题再出�
 print "───────────────────────────────────"
 stop
 L25:
-    set uCount 0
-    jump L25 lessThanEq uCount SF///
-    jump L25 greaterThan uCount 13
+    set uCount 3
+    jump invalid lessThanEq uCount 0
+    jump invalid greaterThan uCount 13
     op shl jMax uCount 1
     ubind @flare
     sensor uType @unit @type
@@ -41,7 +41,7 @@ L37:
     ubind uType
     sensor uCtrl @unit @controlled
     jump L37 greaterThan uCtrl 0
-    ucontrol within 0 0 0 0 0
+    ucontrol flag 0 0 0 0 0
     op add tCheck @time 6500
     jump L48 always SF/// false
 L43:
@@ -52,7 +52,7 @@ L44:
     sensor uCtrl @unit @controlled
     jump L44 notEqual uCtrl false
 L48:
-    ucontrol within 0 0 0 0 0
+    ucontrol flag 0 0 0 0 0
     set t @time
 L50:
     jump L50 equal @time t
@@ -156,3 +156,5 @@ L131:
     jump L92 always SF/// false
 pad139:
     jump pad139 always 0 0
+invalid:
+    stop

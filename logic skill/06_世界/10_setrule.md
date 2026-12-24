@@ -53,12 +53,13 @@ setrule <rule> <value> <p1> <p2> <p3> <p4>
 | rule | 参数用法 | 备注 |
 |---|---|---|
 | `ban` / `unban` | `value` 必须是内容对象引用（`@router`、`@dagger`），`p1`～`p4` 忽略 | 只认 `Block` 与 `UnitType`，其他类型静默无效；封禁方块会重建建造栏 |
-| `buildSpeed`、`unitHealth`、`unitBuildSpeed`、`unitMineSpeed`、`unitCost`、`unitDamage`、`blockHealth`、`blockDamage`、`rtsMinSquad`、`rtsMinWeight` | `value` = 倍率，**`p1` = 队伍**（`@sharded` 或队伍序号） | `p1` 解析不到队伍时整条静默无效。倍率各自有钳位：`buildSpeed` 0.001～50、`unitBuildSpeed` 0～50、`unitHealth` 与 `blockHealth` 最小 0.001、其余最小 0；`rtsMinSquad` 取整 |
+| `buildSpeed`、`unitHealth`、`unitBuildSpeed`、`unitMineSpeed`、`unitCost`、`unitDamage`、`blockHealth`、`blockDamage` | `value` = 倍率，**`p1` = 队伍**（`@sharded` 或队伍序号） | `p1` 解析不到队伍时整条静默无效。钳位：`buildSpeed` 0.001～50、`unitBuildSpeed` 0～50、`unitHealth` 与 `blockHealth` 最小 0.001，其余最小 0 |
+| `rtsMinWeight`、`rtsMinSquad` | `value` = 数值，**`p1` = 队伍**（`@sharded` 或队伍序号） | `p1` 解析不到队伍时整条静默无效。没有最小 0 钳位，可为负；`rtsMinWeight` 直接写入，`rtsMinSquad` 用 `(int)` 向零截断取整，不是四舍五入 |
 
 ## 行为
 
 - 直接改写 `state.rules`（少数写 `state`）的对应字段，没有 `net.client()` 或 `headless` 守卫，因此每台运行该处理器的机器各自修改本地规则副本。
-- `mapArea` 是例外：它经由 `Call.setMapArea()` 网络调用在服务器侧生效并广播，随后各端的黑暗范围与限制区重新计算。
+- `mapArea` 是例外：它经由 `Call.setMapArea()`；该调用只在 `net.server() || !net.active()` 时本地执行，且只有 `net.server()` 才向客户端广播 `SetMapAreaCallPacket`。多人联机时客户端上的世界处理器执行这条分支是 no-op，不会向服务器发请求；只有服务器侧世界处理器执行才生效并广播，随后各端重新计算黑暗范围与限制区。
 
 ## 必要注意事项
 

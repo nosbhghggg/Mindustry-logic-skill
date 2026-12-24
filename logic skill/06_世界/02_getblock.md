@@ -34,3 +34,4 @@ getblock <layer> <result> <x> <y>
 - 取整方式与 `setblock` 不一致：本指令四舍五入，`setblock` 用 `numi()` 截断。同一坐标传给两者可能落在不同格子。
 - 这是只读指令，没有 `net.client()` 守卫，服务器和客户端各读本地副本；地图数据本身由网络同步，因此通常一致。
 - 需要建筑的状态时用 `building`，此时返回的是具体建筑实例（可为 null：该格是方块但没有建筑，或建筑已失效）。
+- 世界处理器指令在普通处理器上会被解析成灰色积木（InvalidStatement），本指令要求 `privileged`。

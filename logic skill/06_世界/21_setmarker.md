@@ -19,7 +19,7 @@ setmarker <type> <id> <p1> <p2> <p3>
 | 参数 | 说明 |
 |---|---|
 | type | `LMarkerControl` 枚举值，区分大小写；`endPos`、`flushText` 这类驼峰名不能写成全小写 |
-| id | 标记 ID，`numi()` 截断为整数；标记必须已由 `makemarker`（或地图编辑器）创建 |
+| id | 标记 ID，`numi()` 截断为整数；标记必须由 `makemarker` 创建或来自 `state.markers` 已有条目，地图编辑器挂在目标上的标记（`MapObjective.markers`）不在其中，无法用 `setmarker` 控制 |
 | p1、p2、p3 | 含义由 type 决定，见下表；未用到的槽位可按“空槽规则”填 `null` |
 
 ## type 与槽位
@@ -57,7 +57,7 @@ setmarker <type> <id> <p1> <p2> <p3>
 
 - `id` 查不到标记时直接 `return`，整条静默无效（`remove` 不检查存在性，删不存在的 id 也无副作用）。
 - `flushText` 与 `texture`（p1 非 0）会**清空处理器的 print 缓存**，与 `message`、`printflush` 用的是同一个缓冲区。
-- `flushText` 的 p1 为真时把文本当作本地化键：以 `@` 开头则查地图语言表与游戏语言包，并解析 `@icon-xxx` 图标；为假时原样显示。
+- `flushText` 的 p1 为真时：文本以 `@` 开头则查地图语言表与游戏语言包（手机端先试键名加 `.mobile` 后缀，再回落原键）；随后无论是否 `@` 开头都会经 `UI.formatIcons` 解析 `:icon-name:` 图标。p1 为假时原样显示。
 - 其余 type 走 `marker.control(type, p1.numOrNan(), p2.numOrNan(), p3.numOrNan())`。
 - 没有 `net.client()` 守卫：世界处理器在每个对等端本地执行，标记属性也是各端本地修改。
 
@@ -74,6 +74,6 @@ setmarker <type> <id> <p1> <p2> <p3>
 - `quad` 没有独立的“主位置”：它的 `pos` 分支直接写顶点数组，而且源码在设置 y 的那一行又用了 p1，于是前两个坐标拿到的是同一个 x 值。要给 `quad` 摆顶点请用 `posi`。
 - `text` 不吃 `color`；`shapeText` 的 `color` 只染形状，文字颜色由 `labelFlags`/`outline` 决定的标签样式给出。
 - 边数、字号这类数值会被源码夹取或特殊处理（`fontSize` 为 0 直接跳过绘制），把数字调没显示时先怀疑这类阈值。
-- `type` 写成不存在的枚举值会让整条语句变成灰色积木（InvalidStatement），后面的同批指令一起失效。
+- `type` 写成不存在的枚举值只会让这一条语句变成灰色积木（InvalidStatement），后续语句仍正常解析。
 - 想改位置以外的所有外观，都要在 `makemarker` 之后补 `setmarker`；`makemarker` 只写位置。
 - 世界处理器指令在普通处理器上会被解析成灰色积木（InvalidStatement），本指令要求 `privileged`。

@@ -3,6 +3,7 @@ op floor _0 @thisx 0
 op mul _1 _0 1000
 op floor _2 @thisy 0
 op add unFlag _1 _2
+op add unFlag unFlag 2
 print "▽设置需要绑定的单位"
 L6:
     ubind @poly
@@ -37,16 +38,19 @@ L32:
     jump L40 equal unDead 1
     sensor flag @unit @flag
     jump L40 notEqual unFlag flag
+    sensor controlled @unit @controlled
+    jump L40 notEqual controlled @ctrlProcessor
+    sensor controller @unit @controller
+    jump L40 notEqual controller @this
     ucontrol move @thisx @thisy 0 0 0
-    set addUnit true
 L38:
+    set addUnit true
     op add ts ts 1
     end
 L40:
     ubind unType
     sensor controlled @unit @controlled
     jump L38 greaterThan controlled 1
-    jump L46 equal controlled 0
     sensor flag @unit @flag
     jump L38 notEqual flag 0
 L46:

@@ -31,7 +31,7 @@ ucontrol within x y radius result 0
 
 ## 必要注意事项
 
-- **`within` 在源码中使用 `control = false`**：不会为了测距把普通 AI 或玩家控制器替换成 LogicAI，因此可用于不想夺取单位控制权的场景。
-- 若单位本来已由有效 LogicAI 控制，`within` 会复用该 AI，并经过公共代码刷新约 10 秒控制计时器；它不是保证“任何情况下都不刷新计时”的指令。
-- 普通处理器仍受 `logicUnitControl` 总规则限制。`@unit` 不是单位对象时没有有效测距结果可写。
+- **`within` 在源码中使用 `control = false`**：不会为了测距把普通 AI 或玩家控制器替换成 LogicAI，玩家控制或普通 AI 单位也能测距并写入 p4。
+- 若单位本来已由有效 LogicAI 控制且通过 `checkLogicAI` 的有效性、队伍与可接管检查，`checkLogicAI` 会把它的控制器改指当前处理器并刷新约 10 秒控制计时器；另一处理器只做一次测距，就可能让原控制者按 `@controller == @this` 的复检失败。它不是保证“任何情况下都不改写控制者或不刷新计时”的指令。
+- 普通处理器仍受 `logicUnitControl` 总规则限制。`@unit` 不是单位对象时不会执行测距，也不会改写 p4。
 - 到达检测只是采样结果，不包含减速或刹车；单位可能因惯性越过目标点。
