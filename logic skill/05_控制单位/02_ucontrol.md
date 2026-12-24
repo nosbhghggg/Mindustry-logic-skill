@@ -26,7 +26,7 @@ ucontrol <type> <p1> <p2> <p3> <p4> <p5>
 | 子模式 | 作用 | 用到的槽 |
 |---|---|---|
 | `idle` | 停止逻辑移动 | 无 |
-| `stop` | 停止移动，并清除采矿目标与建造队列 | p1、p2 |
+| `stop` | 停止逻辑移动，并清除采矿目标与建造队列 | 无 |
 | `move` | 直线移动到坐标 | p1、p2 |
 | `approach` | 接近目标点并保持半径 | p1～p3 |
 | `pathfind` | 寻路到坐标 | p1、p2 |
@@ -45,15 +45,15 @@ ucontrol <type> <p1> <p2> <p3> <p4> <p5>
 | `deconstruct` | 设置拆除计划 | p1、p2 |
 | `getBlock` | 读取格子与建筑，结果写入 p3～p5 | p1、p2 |
 | `within` | 单位到点范围检测，结果写入 p4 | p1～p3 |
-| `unbind` | 解除 LogicAI 控制 | 无 |
+| `unbind` | 解除 LogicAI 控制（非 LogicAI 无操作） | 无 |
 
 ## 行为
 
-- 统一前置检查：非特权处理器要求地图规则 `logicUnitControl` 开启；单位必须有效、属于本队（特权处理器可跨队）、`isLogicControllable()` 为真，并且就是当前 `@unit`。
-- 通过检查后，单位若不在 LogicAI 控制下会新建 LogicAI 接管，并清空原采矿目标与建造队列；已在 LogicAI 控制下则只把控制器指向本处理器。
-- 每次成功控制都把控制计时器刷新为 `LogicAI.logicControlTimeout`（约 10 秒）。
+- 公共规则门禁：整条指令先检查地图规则 `logicUnitControl`，非特权处理器在规则关闭时直接返回，不做输出也不建立控制；特权处理器绕过。
+- 控制类子模式（除 `within` 与 `unbind` 外的 19 个子模式）还要求 `@unit` 是有效单位、属于本队（特权处理器可跨队）、就是当前绑定对象，且控制器 `isLogicControllable()` 为真；不满足时直接跳过。
+- 控制类检查通过后，单位若不在 LogicAI 控制下，会新建 LogicAI 接管，并清空原采矿目标与建造队列；已在 LogicAI 控制下则只把控制器指向本处理器。随后把控制计时器刷新为 `LogicAI.logicControlTimeout`（约 10 秒）。
 - 坐标参数按 tile 传入，内部换算为世界坐标；随后按 type 分派到移动、瞄准、采矿、建造、搬运等子系统。
-- `unbind` 与 `within` 不建立控制：前者只把 LogicAI 恢复为默认控制器，后者只做检测并写入结果。
+- `within` 与 `unbind` 不适用控制类接管检查：`within` 只要求规则门禁通过且 `@unit` 是 `Unit`，玩家控制的单位也能测距并把 `1` 或 `0` 写入 p4；若单位已有 LogicAI 且通过 `checkLogicAI` 的有效性、队伍与可接管检查，还会把它的控制器改指当前处理器并刷新控制计时器，可能影响原控制者的 `@controller == @this` 复检。`unbind` 仅当 `@unit` 当前控制器是 LogicAI 时调用 `resetController()`，否则无操作。
 
 ## 必要注意事项
 
