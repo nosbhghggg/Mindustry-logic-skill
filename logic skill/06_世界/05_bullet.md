@@ -27,7 +27,7 @@ bullet <result> <from> <index> <x> <y> <rotation> <team> <owner> <damage> <veloc
 | owner | 拥有者实体（`Entityc`），可为 `null` |
 | damage | **绝对伤害值**；小于 0 时才改用弹种默认伤害 |
 | velocityScl、lifeScl | 速度和寿命的倍率，默认写 `1` |
-| aimX、aimY | 瞄准点的 tile 坐标；两者恰好都是 `-1` 时不设置瞄准格 |
+| aimX、aimY | 瞄准点的 tile 坐标，先经 `World.unconv()` 乘 8 转为世界坐标；`BulletType.create` 的 `-1,-1` 哨兵按世界坐标判断，tile 写 `-1` 会得到世界坐标 `-8` 而不命中哨兵，要让世界坐标为 `-1` 需写 tile `-0.125` |
 
 ### from 与 index 的搭配
 
@@ -52,3 +52,5 @@ bullet <result> <from> <index> <x> <y> <rotation> <team> <owner> <damage> <veloc
 - 弹种自身的规则仍生效：`createChance` 可能让本次不生成（`result` 被写成 `null`）；`spawnUnit` 型弹种不产生子弹，改为产生单位（且只在服务器侧），此时 `result` 也是 `null`。
 - 本指令**没有** `net.client()` 守卫。世界处理器在每台机器上都会执行它，服务器和每个客户端各自本地创建子弹，不会由服务器统一下发。多人联机时用它做伤害逻辑要谨慎，建议只在单人/沙盒地图使用。
 - 坐标口径全部是 tile 坐标（含 `aimX`/`aimY`），传像素值会把子弹扔到地图外。
+- 默认不要依赖 `aimX`/`aimY` 的 `-1` 哨兵细节：哨兵判断发生在 `World.unconv()` 之后，tile `-1` 对应世界坐标 `-8`，不会跳过瞄准格设置。
+- 世界处理器指令在普通处理器上会被解析成灰色积木（InvalidStatement），本指令要求 `privileged`。
