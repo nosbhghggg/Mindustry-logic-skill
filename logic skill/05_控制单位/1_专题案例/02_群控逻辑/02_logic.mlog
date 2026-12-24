@@ -6,7 +6,7 @@ packcolor repairMarker 1 0 0 1
 set retreatRatio 0.3
 set repairedRatio 0.9
 set repairApproach 4
-set buildingApproach 33
+set buildingApproach 28.5
 set playerFollowRadius 2
 set initialized true
 
@@ -19,7 +19,6 @@ ready:
     sensor unitMaxHealth @unit @maxHealth
     sensor unitRange @unit @range
     sensor flagValue @unit @flag
-    jump endCycle notEqual flagValue 0
     jump notRepairing strictEqual flagValue 0
     jump endCycle greaterThan flagValue 1
     jump repairing strictEqual flagValue repairMarker
@@ -49,7 +48,7 @@ useLinkedRepair:
     end
 
 repairFallback:
-    ucontrol pathfind @thisx @thisy repairApproach 0 0
+    ucontrol pathfind @thisx @thisy 0 0 0
     ucontrol targetp @this 0 0 0 0
     end
 

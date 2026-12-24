@@ -1,8 +1,11 @@
+## 末尾 draw 指令的参数把 copper/lead/metaglass/graphite/sand 注册为处理器变量名。
+## write/read 以物品名为地址时，目标变量必须已在处理器代码中出现（声明），否则写入静默丢弃、读取得到 null。
 jump L10 equal initial true
-op floor thisFlag @thisx 0
-op mul thisFlag thisFlag 1000
-op add thisFlag thisFlag @thisy
-op floor thisFlag thisFlag @thisy
+op floor _0 @thisx 0
+op mul _1 _0 1000
+op floor _2 @thisy 0
+op add thisFlag _1 _2
+op add thisFlag thisFlag 2
 print "▽设置需要绑定的单位"
 L6:
     ubind @horizon
@@ -19,6 +22,10 @@ L10:
     jump L22 equal dead 1
     sensor flag unit @flag
     jump L22 notEqual thisFlag flag
+    sensor controlled unit @controlled
+    jump L22 notEqual controlled @ctrlProcessor
+    sensor controller unit @controller
+    jump L22 notEqual controller @this
     ubind unit
     ucontrol move @thisx @thisy 0 0 0
     end
@@ -26,7 +33,6 @@ L22:
     ubind unType
     sensor controlled @unit @controlled
     jump L30 greaterThan controlled 1
-    jump L28 equal controlled 0
     sensor flag @unit @flag
     jump L30 notEqual flag 0
 L28:

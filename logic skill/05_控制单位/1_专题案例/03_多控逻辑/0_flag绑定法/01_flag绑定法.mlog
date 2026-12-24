@@ -1,14 +1,27 @@
-jump L13 lessThan @second second
-set unitCN 2
+jump start equal initial true
+op floor _0 @thisx 0
+op mul _1 _0 1000
+op floor _2 @thisy 0
+op add unFlag _1 _2
+op add unFlag unFlag 2
+set initial true
+start:
+    jump L13 lessThan @second second
+    set unitCN 2
 L2:
     ubind @poly
-    set firstUnit @unit
     set unitN 0
+    jump L19 strictEqual @unit null
+    set firstUnit @unit
 L5:
     sensor dead firstUnit @dead
     jump L2 equal dead 1
+    sensor controlled @unit @controlled
+    jump L10 notEqual controlled @ctrlProcessor
+    sensor controller @unit @controller
+    jump L10 notEqual controller @this
     sensor flag @unit @flag
-    jump L10 notEqual flag 114514
+    jump L10 notEqual flag unFlag
     op add unitN unitN 1
 L10:
     ubind @poly
@@ -16,15 +29,22 @@ L10:
     op add second @second 5
 L13:
     ubind @poly
+    jump L24 strictEqual @unit null
     sensor flag @unit @flag
     jump L20 notEqual flag 0
     jump L19 greaterThanEq unitN unitCN
+    sensor controlled @unit @controlled
+    jump L19 notEqual controlled 0
+    ucontrol flag unFlag 0 0 0 0
     op add unitN unitN 1
-    ucontrol flag 114514 0 0 0 0
 L19:
     end
 L20:
-    jump L24 notEqual flag 114514
+    jump L24 notEqual flag unFlag
+    sensor controlled @unit @controlled
+    jump L24 notEqual controlled @ctrlProcessor
+    sensor controller @unit @controller
+    jump L24 notEqual controller @this
     jump L25 lessThanEq unitN unitCN
     op sub unitN unitN 1
     ucontrol flag 0 0 0 0 0
